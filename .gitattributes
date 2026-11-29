@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# GitHub Linguist only (no effect on Unity or the game): show the repo as 100% C#
+* linguist-detectable=false
+*.cs linguist-detectable=true
