@@ -49,7 +49,7 @@
 | `Assets/Scripts/Character` | ข้อมูล/ความสามารถ/ท่าทางตัวละคร, ป้ายชื่อ |
 | `Assets/Scripts/Save` | บันทึกเกม, ภารกิจ |
 | `Assets/Scripts/UI` | HUD, ตัวหนังสือลอย, จัดจอแนวตั้ง, แก้สระไทย |
-| `Assets/Art` | ภาพ UI/สัตว์, โมเดลตัวละคร (`Models`), พื้นผิวที่สร้างอัตโนมัติ (`Generated`) |
+| `Assets/Art` | ภาพ UI/สัตว์, โมเดลตัวละคร (`Models`)|
 | `Assets/ThirdParty` | Hyper Casual UI + Stylized Nature MegaKit, TextMesh Pro |
 | `Assets/Editor` | ตัวสร้างฉากอัตโนมัติ + เครื่องมือ Game View |
 | `Assets/Plugins/WebGL` | ปลั๊กอิน JavaScript: แป้นพิมพ์มือถือ, ปุ่ม EXIT บนเว็บ |
