@@ -3,4 +3,6 @@
 
 # GitHub Linguist only (no effect on Unity or the game): show the repo as 100% C#
 * linguist-detectable=false
+* linguist-vendored
 *.cs linguist-detectable=true
+*.cs -linguist-vendored
