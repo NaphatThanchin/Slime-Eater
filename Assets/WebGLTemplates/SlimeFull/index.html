@@ -23,7 +23,7 @@
     <div id="bye"><div style="font-size:30px">ออกจากเกมแล้ว</div><div>ขอบคุณที่เล่น Slime Eater (บันทึกเกมไว้แล้ว)</div><button onclick="location.reload()">เล่นอีกครั้ง</button></div>
     <script>
       var canvas = document.querySelector("#unity-canvas");
-      var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); // iPad รุ่นใหม่บอกตัวว่าเป็น Mac
       function fit() { // ขนาดภาพคงที่ แล้วย่อขยายพอดีหน้าต่าง (ขอบดำถ้าสัดส่วนไม่ตรง)
         var vw = window.innerWidth, vh = window.innerHeight, portrait = vh > vw;
         var w = portrait ? 1080 : 1920, h = portrait ? 1920 : 1080;

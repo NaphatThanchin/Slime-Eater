@@ -902,15 +902,18 @@ public static class GameSceneBuilder
         for (int i = 0; i < 2; i++)
         {
             bool win = i == 0;
-            var panel = Img(root, win ? "VictoryPanel" : "DefeatPanel", S(ArtScreen + (win ? "Result_Victory.png" : "Result_Defeat.png")), C, 960, 540, 1920, 1080);
-            panel.preserveAspect = true;
-            if (win) ui.victoryPanel = panel.gameObject; else ui.defeatPanel = panel.gameObject;
-            var p = panel.transform;
+            var art = S(ArtScreen + (win ? "Result_Victory.png" : "Result_Defeat.png"));
+            var p = Rect(root, win ? "VictoryPanel" : "DefeatPanel", C, 960, 438, 1920, 1080);  // ขยับขึ้นให้กรอบอยู่กลางจอ (ไม่มีสไลม์ด้านบนแล้ว)
+            if (win) ui.victoryPanel = p.gameObject; else ui.defeatPanel = p.gameObject;
+            var frame = Rect(p, "Frame", C, 960, 643, 1920, 772); frame.gameObject.AddComponent<RectMask2D>();   // โชว์แค่กรอบ ตัดสไลม์ด้านบนออก
+            Img(frame, "Art", art, C, 960, 437, 1920, 1080);
+            var cover = Rect(p, "TitleCover", C, 930, 316, 324, 118); cover.gameObject.AddComponent<RectMask2D>(); // ปิดคำ DEFEAT ด้วยขอบกรอบข้างๆ จากภาพเดิม
+            Img(cover, "Art", art, C, 1320, 764, 1920, 1080);
             ui.distanceTexts[i] = Txt(p, "DistanceValue", "1000 m.", C, 930, 500, 700, 110, 96, dark);
             ui.bonusTexts[i]    = Txt(p, "BonusValue", "0%", C, 1080, 590, 200, 70, 52, dark, TextAlignmentOptions.Left);
             ui.coinTexts[i]     = Txt(p, "CoinValue", "0", C, 1360, 690, 200, 70, 52, dark, TextAlignmentOptions.Right);
             ui.wordTexts[i]     = Txt(p, "WordValue", "0 คำ", C, 1360, 780, 240, 70, 52, dark, TextAlignmentOptions.Right);
-            ui.scoreTexts[i]    = Txt(p, "ScoreValue", "คะแนนรวม 0", C, 1190, 470, 560, 50, 30, new Color(0.45f, 0.35f, 0.3f), TextAlignmentOptions.Right); // กว้างพอให้อยู่บรรทัดเดียว
+            ui.scoreTexts[i]    = Txt(p, "ScoreValue", "คะแนนรวม 0", C, 930, 318, 1000, 70, 44, dark); // หัวกรอบ (แทนคำ DEFEAT เดิม)
             HotspotBtn(p, "OkButton", C, 740, 925, 340, 100, ui.BackToMenu);
             HotspotBtn(p, "PlayAgainButton", C, 1128, 925, 340, 100, ui.RestartGame);
         }

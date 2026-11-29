@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class SwipeInput : MonoBehaviour
 {
     public static bool Up, Down, Left, Right;          // true เฉพาะเฟรมที่ปัด
-    public static bool IsTouch => Application.isMobilePlatform || (Touchscreen.current != null && Mouse.current == null); // มือถือ/แท็บเล็ต (โน้ตบุ๊กจอสัมผัสที่มีเมาส์ = คอม)
+    public static bool IsTouch => Application.isMobilePlatform || (Touchscreen.current != null && (Mouse.current == null || SystemInfo.operatingSystem.Contains("Mac"))); // มือถือ/แท็บเล็ต (iPad บอกตัวว่าเป็น Mac แต่ Mac ไม่มีจอสัมผัส, โน้ตบุ๊กจอสัมผัสที่มีเมาส์ = คอม)
     public float threshold = 0.05f;                    // ระยะปัดขั้นต่ำ = 5% ของความสูงจอ (เท่ากันทุกขนาดจอ)
     Vector2 start;
     bool tracking;
